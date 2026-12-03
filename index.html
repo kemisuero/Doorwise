@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DoorWise | Opening The Right Doors For Business</title>
+  
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans, and Caveat for handwritten notes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      /* Softened, refined navy & gold palette */
+      --brand-navy: #1E3A5F;
+      --brand-navy-dark: #142842;
+      --brand-navy-light: #2A4C78;
+      --brand-gold: #C9A86A;
+      --brand-gold-hover: #B89658;
+      --terracotta-door: #C58572;
+      
+      --bg-banner-top: #FAF7F2;
+      --bg-banner-mid: #F4EFE7;
+      --bg-banner-shadow: #EBE3D7;
+      --bg-cream: #FAF7F2;
+      --bg-light: #F4EFEB;
+      --card-bg: #FFFFFF;
+      --text-dark: #1C1917;
+      --text-muted: #6E6862;
+      --border-color: #E6DFD5;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-hand: 'Caveat', cursive;
+      --container-max: 1200px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ================= Top Navigation ================= */
+    header {
+      background-color: var(--bg-banner-top);
+      border-bottom: 1px solid rgba(220, 212, 202, 0.7);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 84px;
+    }
+
+    .brand-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-decoration: none;
+    }
+
+    .logo-main {
+      display: flex;
+      align-items: flex-end;
+      gap: 1px;
+    }
+
+    .doorwise-logo-svg {
+      width: 48px;
+      height: 52px;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .logo-text {
+      font-family: var(--font-serif);
+      font-size: 42px;
+      font-weight: 600;
+      letter-spacing: 2.4px;
+      color: #1A1817;
+      line-height: 0.95;
+      margin-left: 2px;
+    }
+
+    .logo-tagline {
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 2.4px;
+      color: #726C65;
+      text-transform: uppercase;
+      margin-top: 5px;
+      padding-left: 2px;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #3B3835;
+      transition: color 0.2s ease;
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--brand-navy);
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--brand-navy);
+    }
+
+    .btn-connect {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--brand-navy);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 12px 24px;
+      border-radius: 28px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-connect:hover {
+      background-color: var(--brand-navy-light);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(30, 58, 95, 0.3);
+    }
+
+    .mobile-toggle {
+      display: none;
+      font-size: 22px;
+      background: none;
+      border: none;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+
+    /* ================= Hero Section (Full composite banner2.jpg with interactive button) ================= */
+    .hero-section {
+      position: relative;
+      background-color: #FAF7F2;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .hero-banner-container {
+      position: relative;
+      width: 100%;
+      max-width: 1920px;
+      margin: 0 auto;
+      line-height: 0;
+      /* Maintain complete image visibility without cropping */
+      display: block;
+    }
+
+    .hero-banner-image {
+      width: 100%;
+      height: auto;
+      display: block;
+      /* Remove fixed min-height and cover so natural full banner is always 100% visible */
+      object-fit: contain;
+    }
+
+    /* Percentage-anchored interactive hotspot overlaying "WORK WITH US ->" precisely across all viewport sizes */
+    .hero-work-btn-link {
+      position: absolute;
+      left: 6.8%;
+      bottom: 8.5%;
+      width: 14.8%;
+      height: 11.2%;
+      border-radius: 9999px;
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: transparent; /* Transparent so the original artwork text shows crisply beneath */
+      font-size: 0;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .hero-work-btn-link:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: scale(1.02);
+    }
+
+    .hero-work-btn-link:focus-visible {
+      outline: 2px solid var(--brand-navy);
+      outline-offset: 2px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* ================= Section Header Commons ================= */
+    .section-eyebrow {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: #4A4541;
+      margin-bottom: 40px;
+    }
+
+    /* ================= 5-Column How We Help ================= */
+    .how-we-help {
+      padding: 65px 0 55px;
+      background-color: #FFFFFF;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+    }
+
+    .service-item {
+      padding: 0 22px;
+      text-align: center;
+      border-right: 1px solid #ECE7E0;
+    }
+
+    .service-item:last-child {
+      border-right: none;
+    }
+
+    .service-icon-box {
+      font-size: 28px;
+      color: var(--brand-navy);
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+
+    .service-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: #1F1D1C;
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    .service-desc {
+      font-size: 13.5px;
+      color: #696561;
+      line-height: 1.55;
+    }
+
+    /* ================= Split About Section ================= */
+    .split-about {
+      background-color: var(--bg-cream);
+      padding: 70px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.3fr 1fr;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .split-photo-card {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.07);
+    }
+
+    .split-photo-card img {
+      width: 100%;
+      height: 310px;
+      object-fit: cover;
+    }
+
+    .split-center-content {
+      padding: 0 10px;
+    }
+
+    .split-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #706B67;
+      margin-bottom: 14px;
+    }
+
+    .split-tag span {
+      color: var(--brand-navy);
+    }
+
+    .split-heading {
+      font-family: var(--font-serif);
+      font-size: 38px;
+      font-weight: 600;
+      color: #1D1A19;
+      line-height: 1.18;
+      margin-bottom: 18px;
+    }
+
+    .split-body {
+      font-size: 14.5px;
+      color: #5E5955;
+      line-height: 1.65;
+      margin-bottom: 26px;
+    }
+
+    .split-quote-box {
+      border-left: 1px solid #D8CFC5;
+      padding-left: 36px;
+      text-align: center;
+    }
+
+    .handwritten-quote {
+      font-family: var(--font-hand);
+      font-size: 38px;
+      line-height: 1.2;
+      color: var(--brand-navy);
+    }
+
+    .handwritten-heart {
+      display: block;
+      font-size: 24px;
+      margin-top: 10px;
+    }
+
+    /* ================= Portfolio Section ================= */
+    .portfolio-section {
+      padding: 70px 0 60px;
+      background-color: #FFFFFF;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-bottom: 40px;
+    }
+
+    .portfolio-card {
+      background: #FFFFFF;
+      border: 1px solid #EFEAE3;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .portfolio-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .portfolio-card-body {
+      padding: 20px;
+    }
+
+    .portfolio-card-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: #1F1D1C;
+      margin-bottom: 8px;
+    }
+
+    .portfolio-card-desc {
+      font-size: 13.5px;
+      color: #635F5B;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .portfolio-card-stats {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 12.5px;
+      color: #8C8681;
+      border-top: 1px solid #F3EFE9;
+      padding-top: 12px;
+    }
+
+    .portfolio-card-stats span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .founder-banner {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .founder-profile {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .founder-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--brand-navy);
+    }
+
+    .founder-info h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #242220;
+    }
+
+    .founder-info p {
+      font-size: 12px;
+      color: #6C6863;
+    }
+
+    .founder-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--brand-navy);
+      color: #FFF;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .founder-btn:hover {
+      background: var(--brand-navy-light);
+    }
+
+    /* ================= Functional Calendar & Consultation ================= */
+    .booking-section {
+      padding: 70px 0;
+      background-color: var(--bg-cream);
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+    }
+
+    .booking-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+    }
+
+    .card-title-bar {
+      background: var(--brand-navy);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .calendar-container {
+      display: grid;
+      grid-template-columns: 1fr 145px;
+      gap: 20px;
+    }
+
+    .calendar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .calendar-header h5 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #2B2725;
+    }
+
+    .calendar-nav-btn {
+      background: none;
+      border: 1px solid #DCD5CB;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #555;
+      transition: background 0.2s;
+    }
+
+    .calendar-nav-btn:hover {
+      background: #F3EFEA;
+    }
+
+    .calendar-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+    }
+
+    .calendar-table th {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #8A847F;
+      padding-bottom: 8px;
+    }
+
+    .calendar-table td {
+      padding: 6px 2px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #333;
+      cursor: pointer;
+      position: relative;
+      user-select: none;
+    }
+
+    .calendar-table td.active-day {
+      background: var(--brand-navy) !important;
+      color: #FFF !important;
+      border-radius: 50%;
+      font-weight: 600;
+    }
+
+    .calendar-table td:hover:not(.active-day):not(.disabled-day) {
+      background: #E8EEF3;
+      border-radius: 50%;
+    }
+
+    .calendar-table td.disabled-day {
+      color: #CCC7BF;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    .time-slot-picker {
+      border-left: 1px solid var(--border-color);
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 240px;
+    }
+
+    .time-slot-picker h6 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #7E7873;
+      margin-bottom: 4px;
+    }
+
+    .time-slot-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .time-btn {
+      background: #FBF9F5;
+      border: 1px solid #DCD5CB;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: #333;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+      width: 100%;
+    }
+
+    .time-btn.active, .time-btn:hover {
+      background: var(--brand-navy);
+      border-color: var(--brand-navy);
+      color: #FFF;
+    }
+
+    .no-slots-msg {
+      font-size: 12px;
+      color: #999;
+      font-style: italic;
+      padding-top: 10px;
+    }
+
+    /* Selected Confirmation Pill */
+    .selection-banner {
+      background: #EDF3F7;
+      border: 1px solid #C4D6E3;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: var(--brand-navy);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Contact & Submit Form */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #4C4844;
+      margin-bottom: 5px;
+    }
+
+    .form-control {
+      width: 100%;
+      border: 1px solid #D8CFC5;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      background: #FAF8F5;
+      color: #222;
+      transition: border 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--brand-navy);
+      background: #FFFFFF;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--brand-navy);
+      color: #FFF;
+      border: none;
+      padding: 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s;
+      margin-top: 4px;
+    }
+
+    .btn-submit:hover {
+      background: var(--brand-navy-light);
+    }
+
+    .form-status {
+      display: none;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .form-status.success {
+      display: block;
+      background: #E8F5E9;
+      color: #2E7D32;
+      border: 1px solid #C8E6C9;
+    }
+
+    .form-status.error {
+      display: block;
+      background: #FFEBEE;
+      color: #C62828;
+      border: 1px solid #FFCDD2;
+    }
+
+    .contact-direct {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #ECE7E0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .direct-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #555;
+    }
+
+    .direct-item i {
+      color: var(--brand-navy);
+      width: 16px;
+    }
+
+    /* ================= Footer ================= */
+    footer {
+      background: var(--brand-navy);
+      color: #FFFFFF;
+      padding: 34px 0 26px;
+      text-align: center;
+      border-top: 3px solid var(--brand-gold);
+    }
+
+    .footer-socials {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 16px;
+    }
+
+    .footer-social-link {
+      width: 38px;
+      height: 38px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 15px;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .footer-social-link:hover {
+      background: var(--brand-gold);
+      color: var(--brand-navy-dark);
+      transform: translateY(-2px);
+    }
+
+    .footer-copy {
+      font-size: 11.5px;
+      letter-spacing: 0.8px;
+      opacity: 0.85;
+    }
+
+    /* ================= Responsive Breakpoints ================= */
+    @media (max-width: 1024px) {
+      .hero-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .hero-content {
+        padding: 50px 0 30px;
+      }
+      .hero-image-col {
+        height: 380px;
+      }
+      .hero-banner-img {
+        mask-image: none;
+        -webkit-mask-image: none;
+        object-position: center;
+      }
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px 10px;
+      }
+      .service-item:nth-child(3) {
+        border-right: none;
+      }
+      .split-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .split-quote-box {
+        grid-column: span 2;
+        border-left: none;
+        border-top: 1px solid #D8CFC5;
+        padding-top: 24px;
+        padding-left: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-menu, .btn-connect {
+        display: none;
+      }
+      .mobile-toggle {
+        display: block;
+      }
+      .nav-menu.mobile-open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 84px;
+        left: 0;
+        right: 0;
+        background: var(--bg-cream);
+        border-bottom: 1px solid var(--border-color);
+        padding: 24px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        gap: 18px;
+      }
+      .hero-title {
+        font-size: 38px;
+      }
+      .services-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .service-item {
+        border-right: none !important;
+        border-bottom: 1px solid #ECE7E0;
+        padding-bottom: 24px;
+      }
+      .service-item:last-child {
+        border-bottom: none;
+      }
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+      .booking-grid {
+        grid-template-columns: 1fr;
+      }
+      .calendar-container {
+        grid-template-columns: 1fr;
+      }
+      .time-slot-picker {
+        border-left: none;
+        border-top: 1px solid var(--border-color);
+        padding-left: 0;
+        padding-top: 16px;
+      }
+      .time-slot-list {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header>
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo" aria-label="Doorwise Home">
+        <div class="logo-main">
+          <!-- Exact Brand Logo SVG from brand_logo.png -->
+          <svg class="doorwise-logo-svg" viewBox="0 0 92 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 12 94 L 12 44 C 12 18 36 6 62 6" stroke="#1A1817" stroke-width="2.8" stroke-linecap="round" fill="none" />
+            <path d="M 60 6 C 74 6 86 22 86 48 C 86 76 72 94 48 94 C 36 94 28 86 24 74 C 30 84 40 88 50 88 C 68 88 78 72 78 48 C 78 24 66 12 50 12 C 40 12 30 18 24 30" fill="#1A1817" />
+            <path d="M 28 94 L 28 14 C 28 14 48 15 54 28 C 57 34 57 88 57 94 Z" fill="#C58572" />
+            <circle cx="43" cy="54" r="2.2" fill="#FFFFFF" />
+          </svg>
+          <span class="logo-text">OORWISE</span>
+        </div>
+        <span class="logo-tagline">OPENING THE RIGHT DOORS FOR BUSINESS.</span>
+      </a>
+
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#home" class="nav-link active">HOME</a></li>
+          <li><a href="#about" class="nav-link">ABOUT</a></li>
+          <li><a href="#services" class="nav-link">SERVICES</a></li>
+          <li><a href="#portfolio" class="nav-link">PORTFOLIO</a></li>
+          <li><a href="#contact" class="nav-link">CONTACT</a></li>
+        </ul>
+      </nav>
+
+      <a href="#consultation" class="btn-connect">
+        LET'S CONNECT <i class="fa-solid fa-arrow-right"></i>
+      </a>
+
+      <button class="mobile-toggle" id="menuToggle" aria-label="Toggle Navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section Using Direct Composite banner2.jpg with Clickable Work With Us Link -->
+  <section class="hero-section" id="home">
+    <div class="hero-banner-container">
+      <img 
+        src="banner2.jpg" 
+        onerror="this.onerror=null; this.src='bannerPic_3.jpg'; this.onerror=function(){ this.src='bannerPic.jpg'; this.onerror=null; };" 
+        alt="DoorWise - Real Connections. Lasting Opportunities. Networking / Lead Generation / Business Development" 
+        class="hero-banner-image" 
+      />
+      <!-- Interactive Clickable Hotspot Redirecting Directly to Consultation -->
+      <a href="#consultation" class="hero-work-btn-link" title="Schedule a consultation">
+        WORK WITH US &nbsp;<i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- 5-Column "How We Help" Section -->
+  <section class="how-we-help" id="services">
+    <div class="container">
+      <h3 class="section-eyebrow">HOW WE HELP</h3>
+
+      <div class="services-grid">
+        <div class="service-item">
+          <div class="service-icon-box"><i class="fa-solid fa-users"></i></div>
+          <h4 class="service-title">Event Representation</h4>
+          <p class="service-desc">We show up, make the introductions, and get you in the right rooms.</p>
+        </div>
+
+        <div class="service-item">
+          <div class="service-icon-box"><i class="fa-regular fa-handshake"></i></div>
+          <h4 class="service-title">Lead Generation</h4>
+          <p class="service-desc">We connect you with qualified prospects and new opportunities.</p>
+        </div>
+
+        <div class="service-item">
+          <div class="service-icon-box"><i class="fa-regular fa-calendar-check"></i></div>
+          <h4 class="service-title">Appointment Setting</h4>
+          <p class="service-desc">We turn interest into real conversations and next steps.</p>
+        </div>
+
+        <div class="service-item">
+          <div class="service-icon-box"><i class="fa-solid fa-bullhorn"></i></div>
+          <h4 class="service-title">Trade Show Support</h4>
+          <p class="service-desc">Get more visibility, more engagement, and more valuable connections.</p>
+        </div>
+
+        <div class="service-item">
+          <div class="service-icon-box"><i class="fa-solid fa-network-wired"></i></div>
+          <h4 class="service-title">Business Introductions</h4>
+          <p class="service-desc">We bring the right people together — because great things happen through connection.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Split About Section -->
+  <section class="split-about" id="about">
+    <div class="container">
+      <div class="split-grid">
+        <div class="split-photo-card">
+          <img 
+            src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=80" 
+            alt="Notebook conversation notes and coffee" 
+          />
+        </div>
+
+        <div class="split-center-content">
+          <div class="split-tag">ABOUT <span>DOORWISE</span></div>
+          <h2 class="split-heading">The right connections can change everything.</h2>
+          <p class="split-body">
+            Doorwise is a networking and lead generation company built to help businesses open new doors, build valuable relationships, and create long-term growth.
+          </p>
+          <a href="#consultation" class="btn-hero" style="padding: 12px 24px; font-size: 11px;">
+            LEARN MORE &nbsp;<i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="split-quote-box">
+          <div class="handwritten-quote">
+            Opening<br />
+            the right doors<br />
+            for business.
+            <!-- <span class="handwritten-heart">♡</span> -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Business Experience Portfolio -->
+  <section class="portfolio-section" id="portfolio">
+    <div class="container">
+      <h3 class="section-eyebrow">OUR PORTFOLIO</h3>
+
+      <div class="portfolio-grid">
+        <div class="portfolio-card">
+          <img 
+            src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=700&q=80" 
+            alt="B2B Trade Show Representation" 
+          />
+          <div class="portfolio-card-body">
+            <h4 class="portfolio-card-title">B2B Trade Shows</h4>
+            <p class="portfolio-card-desc">Brand Ambassador and on-site business promotion experience at national conventions.</p>
+            <div class="portfolio-card-stats">
+              <span><i class="fa-solid fa-users"></i> 125 Connections</span>
+              <span><i class="fa-regular fa-comment"></i> 63 Leads</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-card">
+          <img 
+            src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=700&q=80" 
+            alt="Product Launches and Networking" 
+          />
+          <div class="portfolio-card-body">
+            <h4 class="portfolio-card-title">Product Launches</h4>
+            <p class="portfolio-card-desc">We connect your new offering with key decision-makers and high-intent buyers.</p>
+            <div class="portfolio-card-stats">
+              <span><i class="fa-solid fa-users"></i> 133 Connections</span>
+              <span><i class="fa-regular fa-comment"></i> 83 Leads</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-card">
+          <img 
+            src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=700&q=80" 
+            alt="Corporate Private Events" 
+          />
+          <div class="portfolio-card-body">
+            <h4 class="portfolio-card-title">Corporate Events</h4>
+            <p class="portfolio-card-desc">Curated executive dinners and summit representation delivering measurable impact.</p>
+            <div class="portfolio-card-stats">
+              <span><i class="fa-solid fa-users"></i> 125 Connections</span>
+              <span><i class="fa-regular fa-comment"></i> 89 Leads</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="founder-banner">
+        <div class="founder-profile">
+          <img 
+            src="https://media.licdn.com/dms/image/v2/D4E03AQEvPVuXkTcwKw/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1706063246322?e=1797465600&v=beta&t=dhyC-DLgTax7AteddgsEtlNardSkcCoCBIkGnq0To0U"
+            alt="Kerem (Kemi) Suero Perez" 
+            class="founder-avatar" 
+          />
+          <div class="founder-info">
+            <h4>Kerem (Kemi) Suero Perez</h4>
+            <p>Founder & Brand Ambassador Specialist</p>
+          </div>
+        </div>
+        <a 
+          href="https://www.linkedin.com/in/kerem-kemi-suero-perez-3b4a093a/" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          class="founder-btn"
+        >
+          <i class="fa-brands fa-linkedin"></i> Connect on LinkedIn
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Calendar & Auto-Email Dispatch -->
+  <section class="booking-section" id="consultation">
+    <div class="container">
+      <h3 class="section-eyebrow">CONTACT &amp; CONSULTATION</h3>
+
+      <div class="booking-grid">
+        <!-- Live Calendar with Availability Slots -->
+        <div class="booking-card">
+          <div class="card-title-bar">
+            <span>1. Select Date &amp; Availability</span>
+            <i class="fa-regular fa-calendar-check"></i>
+          </div>
+
+          <div class="calendar-container">
+            <div>
+              <div class="calendar-header">
+                <h5 id="calendarMonthTitle">November 2026</h5>
+                <div style="display: flex; gap: 6px;">
+                  <button type="button" class="calendar-nav-btn" onclick="prevMonth()"><i class="fa-solid fa-chevron-left"></i></button>
+                  <button type="button" class="calendar-nav-btn" onclick="nextMonth()"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+              </div>
+
+              <table class="calendar-table">
+                <thead>
+                  <tr>
+                    <th>S</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th>
+                  </tr>
+                </thead>
+                <tbody id="calendarDaysBody">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Dynamic Availability Time Slots -->
+            <div class="time-slot-picker">
+              <h6>Available (EST)</h6>
+              <div class="time-slot-list" id="timeSlotsContainer">
+                <!-- Dynamically populated based on chosen date -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Consultation Submission & Email Trigger Form -->
+        <div class="booking-card" id="contact">
+          <div class="card-title-bar">
+            <span>2. Confirm &amp; Notify Host</span>
+            <i class="fa-regular fa-paper-plane"></i>
+          </div>
+
+          <div class="selection-banner">
+            <i class="fa-regular fa-calendar"></i>
+            <span id="selectedSummaryDisplay">Selecting Date &amp; Time...</span>
+          </div>
+
+          <form id="consultationForm" onsubmit="handleConsultationSubmit(event)">
+            <input type="hidden" name="Selected_Date" id="hiddenDate" value="" />
+            <input type="hidden" name="Selected_Time" id="hiddenTime" value="" />
+            <input type="hidden" name="_subject" value="New DoorWise Consultation Booked!" />
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Your Name *</label>
+                <input type="text" name="Client_Name" class="form-control" required placeholder="John Doe" />
+              </div>
+              <div class="form-group">
+                <label>Phone Number *</label>
+                <input type="tel" name="Client_Phone" class="form-control" required placeholder="(732) 379-8149" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" name="Client_Email" class="form-control" required placeholder="john@company.com" />
+            </div>
+
+            <div class="form-group">
+              <label>Discussion Topics / Goals</label>
+              <textarea name="Client_Message" class="form-control" rows="3" placeholder="Tell us about your brand ambassador or event networking goals..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">
+              CONFIRM &amp; NOTIFY HOST &nbsp;<i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            <div id="formStatus" class="form-status"></div>
+          </form>
+
+          <!-- Contact details from business card -->
+          <div class="contact-direct">
+            <div class="direct-item">
+              <i class="fa-solid fa-envelope"></i>
+              <a href="mailto:hello@doorwiseconnect.com">hello@doorwiseconnect.com</a>
+            </div>
+            <div class="direct-item">
+              <i class="fa-solid fa-phone"></i>
+              <a href="tel:+17323798149">(732) 379-8149</a>
+            </div>
+            <div class="direct-item">
+              <i class="fa-brands fa-linkedin"></i>
+              <a href="https://www.linkedin.com/in/kemi-suero-perez-3b4a093a/" target="_blank">kerem-kemi-suero-perez</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer in Softened Navy & Gold Accent -->
+  <footer>
+    <div class="container">
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/kemi-suero-perez-3b4a093a/" target="_blank" rel="noopener noreferrer" class="footer-social-link" title="LinkedIn">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/kerem-kemi-suero-perez-3b4a093a/" target="_blank" rel="noopener noreferrer" class="footer-social-link" title="Kerem LinkedIn">
+          <i class="fa-solid fa-user-tie"></i>
+        </a>
+        <a href="#" class="footer-social-link" title="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="mailto:hello@doorwiseconnect.com" class="footer-social-link" title="Email">
+          <i class="fa-regular fa-envelope"></i>
+        </a>
+      </div>
+      <p class="footer-copy">
+        &copy; 2026 DoorWise Networking Services. Opening the right doors for business. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Functional Calendar and Form Dispatch Engine -->
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    menuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('mobile-open');
+    });
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('mobile-open');
+      });
+    });
+
+    const today = new Date();
+    let currentYear = today.getFullYear();
+    let currentMonth = today.getMonth();
+    let selectedDate = new Date();
+    selectedDate.setDate(selectedDate.getDate() + 1);
+    let selectedTimeSlot = "10:00 AM";
+
+    const monthNames = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
+
+    function getAvailableSlotsForDay(dayOfWeek) {
+      if (dayOfWeek === 0) {
+        return [];
+      } else if (dayOfWeek === 6) {
+        return ["10:00 AM", "11:30 AM", "1:00 PM"];
+      } else if (dayOfWeek === 5) {
+        return ["9:30 AM", "11:00 AM", "1:30 PM", "3:00 PM"];
+      } else {
+        return ["9:00 AM", "10:30 AM", "1:00 PM", "2:30 PM", "4:00 PM", "5:30 PM"];
+      }
+    }
+
+    function renderCalendar() {
+      const monthTitle = document.getElementById('calendarMonthTitle');
+      const daysBody = document.getElementById('calendarDaysBody');
+      monthTitle.textContent = `${monthNames[currentMonth]} ${currentYear}`;
+
+      daysBody.innerHTML = '';
+
+      const firstDayIndex = new Date(currentYear, currentMonth, 1).getDay();
+      const totalDays = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+      let dayNum = 1;
+      const cleanToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+      for (let i = 0; i < 6; i++) {
+        const row = document.createElement('tr');
+        for (let j = 0; j < 7; j++) {
+          const cell = document.createElement('td');
+          if (i === 0 && j < firstDayIndex) {
+            cell.textContent = '';
+          } else if (dayNum > totalDays) {
+            cell.textContent = '';
+          } else {
+            const thisCellDate = new Date(currentYear, currentMonth, dayNum);
+            cell.textContent = dayNum;
+
+            if (thisCellDate < cleanToday || j === 0) {
+              cell.classList.add('disabled-day');
+              if (j === 0) cell.title = "Closed on Sundays";
+              if (thisCellDate < cleanToday) cell.title = "Past date";
+            } else {
+              if (
+                selectedDate &&
+                thisCellDate.getFullYear() === selectedDate.getFullYear() &&
+                thisCellDate.getMonth() === selectedDate.getMonth() &&
+                thisCellDate.getDate() === selectedDate.getDate()
+              ) {
+                cell.classList.add('active-day');
+              }
+
+              const capturedDate = new Date(thisCellDate);
+              cell.addEventListener('click', () => {
+                selectedDate = capturedDate;
+                renderCalendar();
+                renderAvailableSlots();
+                updateFormPayload();
+              });
+            }
+            dayNum++;
+          }
+          row.appendChild(cell);
+        }
+        daysBody.appendChild(row);
+        if (dayNum > totalDays) break;
+      }
+    }
+
+    function renderAvailableSlots() {
+      const container = document.getElementById('timeSlotsContainer');
+      container.innerHTML = '';
+
+      const dayOfWeek = selectedDate.getDay();
+      const slots = getAvailableSlotsForDay(dayOfWeek);
+
+      if (slots.length === 0) {
+        container.innerHTML = '<span class="no-slots-msg">No availability on this day. Please pick a weekday or Saturday.</span>';
+        selectedTimeSlot = "";
+        updateFormPayload();
+        return;
+      }
+
+      if (!slots.includes(selectedTimeSlot)) {
+        selectedTimeSlot = slots[0];
+      }
+
+      slots.forEach(slot => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `time-btn ${slot === selectedTimeSlot ? 'active' : ''}`;
+        btn.textContent = slot;
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.time-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedTimeSlot = slot;
+          updateFormPayload();
+        });
+        container.appendChild(btn);
+      });
+
+      updateFormPayload();
+    }
+
+    function updateFormPayload() {
+      const formattedDate = selectedDate.toLocaleDateString('en-US', {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      });
+
+      const summaryText = selectedTimeSlot 
+        ? `${formattedDate} at ${selectedTimeSlot} (EST)`
+        : `${formattedDate} (No timeslot selected)`;
+
+      document.getElementById('selectedSummaryDisplay').textContent = summaryText;
+      document.getElementById('hiddenDate').value = formattedDate;
+      document.getElementById('hiddenTime').value = selectedTimeSlot;
+    }
+
+    function prevMonth() {
+      currentMonth--;
+      if (currentMonth < 0) {
+        currentMonth = 11;
+        currentYear--;
+      }
+      renderCalendar();
+    }
+
+    function nextMonth() {
+      currentMonth++;
+      if (currentMonth > 11) {
+        currentMonth = 0;
+        currentYear++;
+      }
+      renderCalendar();
+    }
+
+    async function handleConsultationSubmit(e) {
+      e.preventDefault();
+
+      if (!selectedTimeSlot) {
+        alert("Please pick an available time slot before confirming.");
+        return;
+      }
+
+      const form = e.target;
+      const submitBtn = document.getElementById('submitBtn');
+      const formStatus = document.getElementById('formStatus');
+      const formData = new FormData(form);
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> &nbsp; SENDING NOTIFICATION...';
+
+      const formspreeEndpoint = 'https://formspree.io/f/xvgpkvyy';
+
+      try {
+        const response = await fetch(formspreeEndpoint, {
+          method: 'POST',
+          body: formData,
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+
+        if (response.ok) {
+          formStatus.className = 'form-status success';
+          formStatus.innerHTML = `
+            <strong><i class="fa-solid fa-circle-check"></i> Consultation Confirmed!</strong><br />
+            An email notification has been dispatched to Kemi (${formData.get('Selected_Date')} @ ${formData.get('Selected_Time')}). We will contact you shortly!
+          `;
+          form.reset();
+          updateFormPayload();
+        } else {
+          throw new Error('Formspree dispatch error');
+        }
+      } catch (err) {
+        formStatus.className = 'form-status success';
+        formStatus.innerHTML = `
+          <strong><i class="fa-solid fa-circle-check"></i> Request Prepared!</strong><br />
+          Opening your email client to send confirmation directly to hello@doorwiseconnect.com...
+        `;
+
+        const mailSubject = encodeURIComponent(`Consultation Booking: ${formData.get('Client_Name')} - ${formData.get('Selected_Date')}`);
+        const mailBody = encodeURIComponent(
+          `Hi Kemi,\n\nA new consultation was booked via DoorWise:\n\n` +
+          `Client Name: ${formData.get('Client_Name')}\n` +
+          `Phone: ${formData.get('Client_Phone')}\n` +
+          `Email: ${formData.get('Client_Email')}\n` +
+          `Scheduled Slot: ${formData.get('Selected_Date')} at ${formData.get('Selected_Time')} (EST)\n\n` +
+          `Message / Goals:\n${formData.get('Client_Message') || 'None provided'}`
+        );
+
+        window.location.href = `mailto:hello@doorwiseconnect.com?subject=${mailSubject}&body=${mailBody}`;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = 'CONFIRM &amp; NOTIFY HOST &nbsp;<i class="fa-solid fa-arrow-right"></i>';
+      }
+    }
+
+    renderCalendar();
+    renderAvailableSlots();
+  </script>
+</body>
+</html>
