@@ -92,42 +92,17 @@
 
     .brand-logo {
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
       text-decoration: none;
+      height: 54px;
     }
 
-    .logo-main {
-      display: flex;
-      align-items: flex-end;
-      gap: 1px;
-    }
-
-    .doorwise-logo-svg {
-      width: 48px;
-      height: 52px;
+    .logo-img {
+      height: 100%;
+      max-height: 54px;
+      width: auto;
+      object-fit: contain;
       display: block;
-      margin-bottom: 2px;
-    }
-
-    .logo-text {
-      font-family: var(--font-serif);
-      font-size: 42px;
-      font-weight: 600;
-      letter-spacing: 2.4px;
-      color: #1A1817;
-      line-height: 0.95;
-      margin-left: 2px;
-    }
-
-    .logo-tagline {
-      font-size: 8.5px;
-      font-weight: 600;
-      letter-spacing: 2.4px;
-      color: #726C65;
-      text-transform: uppercase;
-      margin-top: 5px;
-      padding-left: 2px;
     }
 
     .nav-menu {
@@ -192,7 +167,7 @@
       cursor: pointer;
     }
 
-    /* ================= Hero Section (Full composite banner2.jpg with interactive button) ================= */
+    /* ================= Hero Section ================= */
     .hero-section {
       position: relative;
       background-color: #FAF7F2;
@@ -206,7 +181,6 @@
       max-width: 1920px;
       margin: 0 auto;
       line-height: 0;
-      /* Maintain complete image visibility without cropping */
       display: block;
     }
 
@@ -214,7 +188,6 @@
       width: 100%;
       height: auto;
       display: block;
-      /* Remove fixed min-height and cover so natural full banner is always 100% visible */
       object-fit: contain;
     }
 
@@ -231,7 +204,7 @@
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      color: transparent; /* Transparent so the original artwork text shows crisply beneath */
+      color: transparent;
       font-size: 0;
       background: transparent;
       border: none;
@@ -832,20 +805,6 @@
 
     /* ================= Responsive Breakpoints ================= */
     @media (max-width: 1024px) {
-      .hero-wrapper {
-        grid-template-columns: 1fr;
-      }
-      .hero-content {
-        padding: 50px 0 30px;
-      }
-      .hero-image-col {
-        height: 380px;
-      }
-      .hero-banner-img {
-        mask-image: none;
-        -webkit-mask-image: none;
-        object-position: center;
-      }
       .services-grid {
         grid-template-columns: repeat(3, 1fr);
         gap: 30px 10px;
@@ -884,9 +843,6 @@
         padding: 24px;
         box-shadow: 0 10px 20px rgba(0,0,0,0.05);
         gap: 18px;
-      }
-      .hero-title {
-        font-size: 38px;
       }
       .services-grid {
         grid-template-columns: 1fr;
@@ -932,17 +888,12 @@
   <header>
     <div class="container nav-container">
       <a href="#home" class="brand-logo" aria-label="Doorwise Home">
-        <div class="logo-main">
-          <!-- Exact Brand Logo SVG from brand_logo.png -->
-          <svg class="doorwise-logo-svg" viewBox="0 0 92 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M 12 94 L 12 44 C 12 18 36 6 62 6" stroke="#1A1817" stroke-width="2.8" stroke-linecap="round" fill="none" />
-            <path d="M 60 6 C 74 6 86 22 86 48 C 86 76 72 94 48 94 C 36 94 28 86 24 74 C 30 84 40 88 50 88 C 68 88 78 72 78 48 C 78 24 66 12 50 12 C 40 12 30 18 24 30" fill="#1A1817" />
-            <path d="M 28 94 L 28 14 C 28 14 48 15 54 28 C 57 34 57 88 57 94 Z" fill="#C58572" />
-            <circle cx="43" cy="54" r="2.2" fill="#FFFFFF" />
-          </svg>
-          <span class="logo-text">OORWISE</span>
-        </div>
-        <span class="logo-tagline">OPENING THE RIGHT DOORS FOR BUSINESS.</span>
+        <!-- Direct image load of brand_logo.jpg with fallback -->
+        <img 
+          src="brand_logo.jpg" 
+          alt="DoorWise - Opening The Right Doors For Business" 
+          class="logo-img" 
+        />
       </a>
 
       <nav>
@@ -1047,7 +998,6 @@
             Opening<br />
             the right doors<br />
             for business.
-            <!-- <span class="handwritten-heart">♡</span> -->
           </div>
         </div>
       </div>
@@ -1119,7 +1069,7 @@
           </div>
         </div>
         <a 
-          href="https://www.linkedin.com/in/kerem-kemi-suero-perez-3b4a093a/" 
+          href="https://www.linkedin.com/in/kemi-suero-perez-3b4a093a/" 
           target="_blank" 
           rel="noopener noreferrer" 
           class="founder-btn"
@@ -1247,7 +1197,7 @@
         <a href="https://www.linkedin.com/in/kemi-suero-perez-3b4a093a/" target="_blank" rel="noopener noreferrer" class="footer-social-link" title="LinkedIn">
           <i class="fa-brands fa-linkedin-in"></i>
         </a>
-        <a href="https://www.linkedin.com/in/kerem-kemi-suero-perez-3b4a093a/" target="_blank" rel="noopener noreferrer" class="footer-social-link" title="Kerem LinkedIn">
+        <a href="https://www.linkedin.com/in/kemi-suero-perez-3b4a093a/" target="_blank" rel="noopener noreferrer" class="footer-social-link" title="Kerem LinkedIn">
           <i class="fa-solid fa-user-tie"></i>
         </a>
         <a href="#" class="footer-social-link" title="Instagram">
